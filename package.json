@@ -1,10 +1,10 @@
 {
-  "name": "moy-planer",
-  "productName": "Мой планер",
-  "version": "1.0.0",
-  "description": "Мой планер — задачи, цели и время",
+  "name": "godsplan",
+  "productName": "GodsPlan",
+  "version": "1.1.0",
+  "description": "GodsPlan — личный планер задач, целей и времени",
   "main": "main.js",
-  "author": "Мой планер",
+  "author": "GodsPlan",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
@@ -15,8 +15,8 @@
     "electron-builder": "^25.1.8"
   },
   "build": {
-    "appId": "com.mrhard490.moyplaner",
-    "productName": "Мой планер",
+    "appId": "com.mrhard490.godsplan",
+    "productName": "GodsPlan",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -25,25 +25,42 @@
       "main.js",
       "build/icon.png"
     ],
-    "artifactName": "Moy-Planer-${arch}.${ext}",
+    "artifactName": "GodsPlan-${arch}.${ext}",
     "mac": {
       "category": "public.app-category.productivity",
       "target": [
-        { "target": "dmg", "arch": ["x64", "arm64"] },
-        { "target": "zip", "arch": ["x64", "arm64"] }
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
       ],
       "icon": "build/icon.png"
     },
     "win": {
       "target": [
-        { "target": "nsis", "arch": ["x64"] }
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
       ],
       "icon": "build/icon.png"
     },
     "nsis": {
       "oneClick": true,
       "perMachine": false,
-      "artifactName": "Moy-Planer-setup.${ext}"
+      "artifactName": "GodsPlan-setup.${ext}"
     }
   }
 }
