@@ -24,8 +24,8 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/Moy-Planer-x64.dmg
-            dist/Moy-Planer-arm64.dmg
+            dist/GodsPlan-x64.dmg
+            dist/GodsPlan-arm64.dmg
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -42,7 +42,7 @@ jobs:
         run: npx electron-builder --win nsis --publish never
       - uses: softprops/action-gh-release@v2
         with:
-          files: dist/Moy-Planer-setup.exe
+          files: dist/GodsPlan-setup.exe
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
