@@ -25,6 +25,7 @@
       "main.js",
       "build/icon.png"
     ],
+    "artifactName": "Moy-Planer-${arch}.${ext}",
     "mac": {
       "category": "public.app-category.productivity",
       "target": [
@@ -43,12 +44,6 @@
       "oneClick": true,
       "perMachine": false,
       "artifactName": "Moy-Planer-setup.${ext}"
-    },
-    "dmg": {
-      "artifactName": "Moy-Planer-${arch}.${ext}"
-    },
-    "zip": {
-      "artifactName": "Moy-Planer-${arch}.${ext}"
     }
   }
 }
