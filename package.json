@@ -1,0 +1,54 @@
+{
+  "name": "moy-planer",
+  "productName": "Мой планер",
+  "version": "1.0.0",
+  "description": "Мой планер — задачи, цели и время",
+  "main": "main.js",
+  "author": "Мой планер",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.mrhard490.moyplaner",
+    "productName": "Мой планер",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "build/icon.png"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        { "target": "dmg", "arch": ["x64", "arm64"] },
+        { "target": "zip", "arch": ["x64", "arm64"] }
+      ],
+      "icon": "build/icon.png"
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Moy-Planer-setup.${ext}"
+    },
+    "dmg": {
+      "artifactName": "Moy-Planer-${arch}.${ext}"
+    },
+    "zip": {
+      "artifactName": "Moy-Planer-${arch}.${ext}"
+    }
+  }
+}
