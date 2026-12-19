@@ -1,4 +1,4 @@
-/* Мой планер — отдельная программа для Mac и Windows.
+/* GodsPlan — отдельная программа для Mac и Windows.
    Она открывает планер из интернета в собственном окне, как обычное приложение. */
 const { app, BrowserWindow, shell, Menu } = require('electron');
 const path = require('path');
@@ -11,7 +11,7 @@ function createWindow() {
     height: 860,
     minWidth: 420,
     minHeight: 520,
-    title: 'Мой планер',
+    title: 'GodsPlan',
     icon: path.join(__dirname, 'build', 'icon.png'),
     backgroundColor: '#0f1022',
     autoHideMenuBar: false,
@@ -24,13 +24,11 @@ function createWindow() {
 
   win.loadURL(URL);
 
-  // ссылки на другие сайты открывать в браузере, а не внутри программы
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith('https://') && !url.startsWith('https://mrhard490.github.io')) shell.openExternal(url);
     return { action: 'deny' };
   });
 
-  // перезагрузка по Cmd/Ctrl+R — как в браузере
   win.webContents.on('before-input-event', (event, input) => {
     if ((input.meta || input.control) && input.key.toLowerCase() === 'r') {
       win.webContents.reload();
@@ -39,7 +37,6 @@ function createWindow() {
   });
 }
 
-// простое меню: только нужное
 const template = [
   ...(process.platform === 'darwin' ? [{ role: 'appMenu' }] : []),
   { role: 'fileMenu' },
